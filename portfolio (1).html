@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Skylar Tech</title>
+<meta name="description" content="All projects by Skylar Tech: websites, web apps and branding work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Skylar Tech</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html" aria-current="page">Portfolio</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>All projects</h2>
+        <p>Everything I have built for clients. Filter by type.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="Website" aria-pressed="false">Websites</button>
+        <button type="button" data-filter="Web app" aria-pressed="false">Web apps</button>
+        <button type="button" data-filter="Branding" aria-pressed="false">Branding</button>
+      </div>
+
+      <div class="grid" id="projects">
+        <article class="card" data-cat="Website"><div class="thumb c1">A</div><div class="body"><span class="tag">Website</span><h3>Project name one</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Web app"><div class="thumb c2">B</div><div class="body"><span class="tag">Web app</span><h3>Project name two</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Website"><div class="thumb c3">C</div><div class="body"><span class="tag">Website</span><h3>Project name three</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Branding"><div class="thumb c4">D</div><div class="body"><span class="tag">Branding</span><h3>Project name four</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Web app"><div class="thumb c5">E</div><div class="body"><span class="tag">Web app</span><h3>Project name five</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Website"><div class="thumb c6">F</div><div class="body"><span class="tag">Website</span><h3>Project name six</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Website"><div class="thumb c1">G</div><div class="body"><span class="tag">Website</span><h3>Project name seven</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Branding"><div class="thumb c3">H</div><div class="body"><span class="tag">Branding</span><h3>Project name eight</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+        <article class="card" data-cat="Web app"><div class="thumb c4">I</div><div class="body"><span class="tag">Web app</span><h3>Project name nine</h3><p>One sentence on what you built and who it was for.</p><a class="link" href="#">View project</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2>Want a site like these?</h2>
+      <p>Tell me what you need and I’ll reply within one working day.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:YOUR_EMAIL@example.com">Email me</a>
+        <a class="btn alt" href="https://wa.me/YOUR_NUMBER">Message on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Skylar Tech. All rights reserved.</div>
+</footer>
+
+<script>
+  var buttons = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#projects .card');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var type = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function (c) {
+        c.style.display = (type === 'all' || c.getAttribute('data-cat') === type) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
